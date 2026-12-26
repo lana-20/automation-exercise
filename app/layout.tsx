@@ -20,7 +20,7 @@ export default function RootLayout({
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
       </head>
-      <body style={{ margin: 0, padding: 0, background: '#0f1a2a', color: '#f5f0eb' }}>
+      <body>
         <CartProvider>
           <Header />
           {children}

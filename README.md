@@ -27,10 +27,10 @@ A production-grade e-commerce testing sandbox built with **Next.js 16**, **TypeS
 - **Order Confirmation** — Receipt with order breakdown
 
 ### Design System (DLB)
-- **Color Palette** — Navy (#0f1a2a), Coral (#d4552a), Mint (#4aa8a5), Gold (#d4a85a), Violet (#7455bf), Steel (#3d6abf)
-- **Typography** — Playfair Display (headings), Inter (body), JetBrains Mono (labels)
+- **Color Palette** — Garden stall: teal ink, raspberry stripes, one daisy color per product; light and dark themes
+- **Typography** — Figtree
 - **Responsive Layout** — Mobile-first (320px → desktop)
-- **Spacing System** — 80px desktop padding → 40px tablet → 20px mobile
+- **Spacing System** — Fluid padding, 20px on phones to 40px on desktop
 - **Shadow & Depth** — Consistent elevation system with blur effects
 
 ### Accessibility (WCAG 2.1 AA/AAA)
@@ -67,7 +67,7 @@ A production-grade e-commerce testing sandbox built with **Next.js 16**, **TypeS
 | **Framework** | Next.js 16.2.7 (Turbopack) |
 | **Language** | TypeScript |
 | **UI Framework** | React 19 |
-| **Styling** | Inline CSS (no framework) |
+| **Styling** | Plain CSS in `app/globals.css` (no framework) |
 | **State Management** | React Context (CartContext) |
 | **Deployment** | Vercel (serverless) |
 | **Domain** | Route 53 (AWS) + CloudFront |
@@ -147,28 +147,28 @@ curl https://automation-exercise-l597m4a8p-begunova-1027s-projects.vercel.app
 ## Design System Details
 
 ### Color Tokens
+Every token is a `light-dark()` pair in `app/globals.css`.
+
 ```css
---bg: #0f1a2a              /* Dark navy background */
---bg-dark: #0a1220         /* Darker navy (footer) */
---card: #13243a            /* Card background */
---off-white: #f5f0eb       /* Primary text */
---coral: #d4552a           /* Primary accent (CTAs) */
---mint: #4aa8a5            /* Secondary accent (success) */
---gold: #d4a85a            /* Tertiary accent (highlights) */
---violet: #7455bf          /* Quaternary accent */
---steel: #3d6abf           /* Quinary accent */
+--bg, --board, --sink      /* Page, card and recessed surfaces */
+--ink, --soft              /* Text and secondary text */
+--berry, --press           /* Links, focus rings and main buttons */
+--good, --warn, --bad      /* Stock and form states */
+--stripe, --cloth, --sky   /* Awning and hero */
 ```
 
 ### Typography
-- **Display**: Playfair Display (serif, headings)
-- **Body**: Inter (sans-serif, body text)
-- **Mono**: JetBrains Mono (labels, uppercase, code)
+- **Figtree** for everything
+
+### Test Stability
+- Decoration lives in CSS pseudo-elements. It MUST NOT add DOM nodes.
+- Clickable elements MUST NOT animate their position.
+- The header MUST keep its 72px height and `backdrop-filter`. A Vibium repro depends on both.
 
 ### Responsive Breakpoints
-- **Desktop**: 1024px+ (full layout)
-- **Tablet**: 768px-1023px (1-column grids)
-- **Mobile**: 480px-767px (compact padding)
-- **Small Mobile**: <480px (minimal padding)
+- **Tablet**: up to 960px (2-column products, stacked cart)
+- **Large phone**: up to 700px (1-column filters and product page)
+- **Phone**: up to 560px (1-column products)
 
 ---
 

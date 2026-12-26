@@ -117,17 +117,10 @@ automation-exercise/
 ```
 
 ### Design System
-All styling uses **inline CSS** with **CSS custom properties** for colors:
+All styling lives in `app/globals.css` as plain classes and **CSS custom properties**:
 
 ```typescript
-// Example: Using DLB colors
-<button style={{
-  background: '#d4552a',      // coral
-  color: '#f5f0eb',           // off-white
-  padding: '12px 32px'
-}}>
-  Click me
-</button>
+<Link href="/products" className="btn-main">Click me</Link>
 ```
 
 ### State Management
@@ -172,32 +165,10 @@ Edit `data/products.json`:
 }
 ```
 
-### Styling with DLB Colors
+### Styling
 
-```typescript
-// Use these color variables
-const colors = {
-  bg: '#0f1a2a',              // Dark navy background
-  bgDark: '#0a1220',          // Darker navy
-  text: '#f5f0eb',            // Primary text (off-white)
-  textSecondary: '#d1ccc6',   // Secondary text
-  coral: '#d4552a',           // Primary accent
-  mint: '#4aa8a5',            // Secondary accent
-  gold: '#d4a85a',            // Tertiary accent
-  violet: '#7455bf',          // Quaternary accent
-  steel: '#3d6abf'            // Quinary accent
-}
-```
-
-### Font Families
-
-```typescript
-const fonts = {
-  display: 'Playfair Display, serif',      // Headings
-  body: 'Inter, sans-serif',               // Body text
-  mono: 'JetBrains Mono, monospace'        // Labels/code
-}
-```
+Use the tokens at the top of `app/globals.css`, such as `var(--ink)` and `var(--press)`.
+Each one is a `light-dark()` pair, so both themes follow.
 
 ---
 
@@ -382,7 +353,7 @@ npm run dev
 - Use hooks for state/effects
 
 ### CSS
-- Inline styles with TypeScript object syntax
+- Classes in `app/globals.css`, no inline styles
 - CSS custom properties for colors
 - Media queries in globals.css
 - Responsive using grid and flexbox
@@ -405,7 +376,7 @@ npm run dev
 ### Design System
 - [DLB Design System](https://daisyladybug.com)
 - Colors: See colors table above
-- Typography: Playfair Display, Inter, JetBrains Mono
+- Typography: Figtree
 
 ### Deployment
 - [Vercel Docs](https://vercel.com/docs)
@@ -423,7 +394,7 @@ A: Edit `data/products.json` and add a new object with id, name, category, price
 A: Find the hex code in your component's style object and replace it with a DLB color from the palette table above.
 
 **Q: How do I make the site responsive?**  
-A: Use media queries in `globals.css` or inline media queries in styled components. Mobile breakpoints: 480px, 768px, 1024px.
+A: Use media queries in `globals.css` or inline media queries in styled components. Mobile breakpoints: 560px, 700px, 960px.
 
 **Q: Where do I find the cart state?**  
 A: `app/context/CartContext.tsx` — all cart logic lives there. Import `useCart` to use it in components.

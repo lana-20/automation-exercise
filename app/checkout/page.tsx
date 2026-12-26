@@ -33,50 +33,16 @@ export default function CheckoutPage() {
 
   if (items.length === 0) {
     return (
-      <main style={{ background: '#0f1a2a', minHeight: '100vh' }}>
-        <section style={{ paddingTop: '120px', paddingBottom: '120px', textAlign: 'center' }}>
-          <div style={{
-            width: '100%',
-            maxWidth: '960px',
-            margin: '0 auto',
-            paddingLeft: '80px',
-            paddingRight: '80px',
-            boxSizing: 'border-box'
-          }}>
-            <h1 style={{
-              fontSize: '48px',
-              fontFamily: 'Playfair Display, serif',
-              fontWeight: '500',
-              color: '#f5f0eb',
-              marginBottom: '16px',
-              marginTop: 0
-            }}>
+      <main className="shop">
+        <section className="empty">
+          <div className="wrap">
+            <h1>
               Checkout
             </h1>
-            <p style={{
-              fontSize: '16px',
-              color: '#d1ccc6',
-              marginBottom: '40px'
-            }}>
+            <p>
               Your cart is empty. Add items to continue.
             </p>
-            <Link
-              href="/products"
-              style={{
-                display: 'inline-block',
-                padding: '12px 32px',
-                background: '#d4552a',
-                color: '#f5f0eb',
-                fontWeight: '600',
-                borderRadius: '4px',
-                textDecoration: 'none',
-                transition: 'all 150ms',
-                fontSize: '14px',
-                letterSpacing: '0.5px'
-              }}
-              onMouseEnter={(e) => e.currentTarget.style.background = '#e8785a'}
-              onMouseLeave={(e) => e.currentTarget.style.background = '#d4552a'}
-            >
+            <Link href="/products" className="btn-main">
               Continue Shopping
             </Link>
           </div>
@@ -132,7 +98,6 @@ export default function CheckoutPage() {
     value,
     error,
     required = true,
-    accentColor = '#7455bf',
   }: {
     label: string
     name: string
@@ -141,19 +106,9 @@ export default function CheckoutPage() {
     value: string
     error?: string
     required?: boolean
-    accentColor?: string
   }) => (
-    <div style={{ marginBottom: '16px' }}>
-      <label style={{
-        display: 'block',
-        fontSize: '11px',
-        fontFamily: 'JetBrains Mono, monospace',
-        fontWeight: '600',
-        textTransform: 'uppercase',
-        letterSpacing: '0.1em',
-        color: accentColor,
-        marginBottom: '8px'
-      }}>
+    <div className="field">
+      <label className="up">
         {label} {required && '*'}
       </label>
       <input
@@ -161,38 +116,9 @@ export default function CheckoutPage() {
         name={name}
         value={value}
         onChange={handleChange}
-        placeholder={placeholder}
-        style={{
-          width: '100%',
-          padding: '12px 14px',
-          fontSize: '14px',
-          fontFamily: 'Inter, sans-serif',
-          background: 'rgba(19,36,58,0.5)',
-          border: error ? '2px solid #d4552a' : `2px solid ${accentColor}`,
-          borderRadius: '4px',
-          color: '#f5f0eb',
-          transition: 'all 150ms',
-          boxSizing: 'border-box'
-        }}
-        onFocus={(e) => {
-          e.currentTarget.style.background = 'rgba(19,36,58,0.7)'
-          e.currentTarget.style.borderColor = error ? '#d4552a' : accentColor
-          e.currentTarget.style.boxShadow = `0 0 0 3px ${accentColor}20`
-        }}
-        onBlur={(e) => {
-          e.currentTarget.style.background = 'rgba(19,36,58,0.5)'
-          e.currentTarget.style.borderColor = error ? '#d4552a' : accentColor
-          e.currentTarget.style.boxShadow = 'none'
-        }}
-      />
+        placeholder={placeholder} className={`${error ? 'bad' : ''}`} />
       {error && (
-        <p style={{
-          color: '#d4552a',
-          fontSize: '12px',
-          marginTop: '4px',
-          marginBottom: 0,
-          fontWeight: '600'
-        }}>
+        <p className="err">
           ✗ {error}
         </p>
       )}
@@ -200,95 +126,39 @@ export default function CheckoutPage() {
   )
 
   return (
-    <main style={{ background: '#0f1a2a', minHeight: '100vh' }}>
+    <main className="shop">
       {/* Header */}
-      <section style={{
-        borderBottom: '3px solid #4aa8a5',
-        paddingTop: '24px',
-        paddingBottom: '24px'
-      }}>
-        <div style={{
-          width: '100%',
-          maxWidth: '960px',
-          margin: '0 auto',
-          paddingLeft: '80px',
-          paddingRight: '80px',
-          boxSizing: 'border-box'
-        }}>
-          <Link
-            href="/cart"
-            style={{
-              color: '#d4552a',
-              fontWeight: '600',
-              textDecoration: 'none',
-              fontSize: '13px',
-              letterSpacing: '0.5px'
-            }}
-          >
+      <section className="crumb">
+        <div className="wrap">
+          <Link href="/cart" className="back">
             ← Back to Cart
           </Link>
         </div>
       </section>
 
       {/* Checkout Form */}
-      <section style={{ paddingTop: '60px', paddingBottom: '80px' }}>
-        <div style={{
-          width: '100%',
-          maxWidth: '960px',
-          margin: '0 auto',
-          paddingLeft: '80px',
-          paddingRight: '80px',
-          boxSizing: 'border-box'
-        }}>
-          <h1 style={{
-            fontSize: '44px',
-            fontFamily: 'Playfair Display, serif',
-            fontWeight: '500',
-            color: '#f5f0eb',
-            marginBottom: '40px',
-            marginTop: 0,
-            backgroundImage: 'linear-gradient(90deg, #f5f0eb 0%, #d4a85a 100%)',
-            backgroundClip: 'text',
-            WebkitBackgroundClip: 'text',
-            WebkitTextFillColor: 'transparent'
-          }}>
+      <section className="pay">
+        <div className="wrap">
+          <h1>
             Checkout
           </h1>
 
-          <form onSubmit={handleSubmit} className="two-col-responsive" style={{ display: 'grid', gridTemplateColumns: '1fr 340px' }}>
+          <form onSubmit={handleSubmit} className="two-col-responsive">
             {/* Form Fields */}
             <div>
               {/* Billing Address */}
-              <fieldset style={{
-                border: 'none',
-                padding: '24px',
-                margin: 0,
-                marginBottom: '48px',
-                background: 'rgba(19,36,58,0.5)',
-                borderRadius: '6px',
-                borderLeft: '6px solid #7455bf'
-              }}>
-                <legend style={{
-                  fontSize: '14px',
-                  fontFamily: 'JetBrains Mono, monospace',
-                  fontWeight: '600',
-                  textTransform: 'uppercase',
-                  letterSpacing: '0.1em',
-                  color: '#7455bf',
-                  marginBottom: '20px',
-                  padding: 0
-                }}>
+              <fieldset className="box">
+                <legend className="up">
                   Billing Address
                 </legend>
 
-                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px', marginBottom: '16px' }}>
+                <div className="two">
                   <FormInput
                     label="First Name"
                     name="firstName"
                     value={formData.firstName}
                     error={errors.firstName}
                     placeholder="John"
-                    accentColor="#7455bf"
                   />
                   <FormInput
                     label="Last Name"
@@ -296,7 +166,6 @@ export default function CheckoutPage() {
                     value={formData.lastName}
                     error={errors.lastName}
                     placeholder="Doe"
-                    accentColor="#7455bf"
                   />
                 </div>
 
@@ -307,7 +176,6 @@ export default function CheckoutPage() {
                   value={formData.email}
                   error={errors.email}
                   placeholder="john@example.com"
-                  accentColor="#7455bf"
                 />
 
                 <FormInput
@@ -317,7 +185,6 @@ export default function CheckoutPage() {
                   value={formData.phone}
                   error={errors.phone}
                   placeholder="(555) 123-4567"
-                  accentColor="#7455bf"
                 />
 
                 <FormInput
@@ -326,17 +193,15 @@ export default function CheckoutPage() {
                   value={formData.address}
                   error={errors.address}
                   placeholder="123 Main St"
-                  accentColor="#7455bf"
                 />
 
-                <div style={{ display: 'grid', gridTemplateColumns: '1fr 120px 80px', gap: '12px' }}>
+                <div className="three">
                   <FormInput
                     label="City"
                     name="city"
                     value={formData.city}
                     error={errors.city}
                     placeholder="Seattle"
-                    accentColor="#7455bf"
                   />
                   <FormInput
                     label="State"
@@ -344,7 +209,6 @@ export default function CheckoutPage() {
                     value={formData.state}
                     error={errors.state}
                     placeholder="WA"
-                    accentColor="#7455bf"
                   />
                   <FormInput
                     label="ZIP"
@@ -352,30 +216,13 @@ export default function CheckoutPage() {
                     value={formData.zipCode}
                     error={errors.zipCode}
                     placeholder="98101"
-                    accentColor="#7455bf"
                   />
                 </div>
               </fieldset>
 
               {/* Payment */}
-              <fieldset style={{
-                border: 'none',
-                padding: '24px',
-                margin: 0,
-                background: 'rgba(19,36,58,0.5)',
-                borderRadius: '6px',
-                borderLeft: '6px solid #3d6abf'
-              }}>
-                <legend style={{
-                  fontSize: '14px',
-                  fontFamily: 'JetBrains Mono, monospace',
-                  fontWeight: '600',
-                  textTransform: 'uppercase',
-                  letterSpacing: '0.1em',
-                  color: '#3d6abf',
-                  marginBottom: '20px',
-                  padding: 0
-                }}>
+              <fieldset className="box">
+                <legend className="up">
                   Payment Information
                 </legend>
 
@@ -385,7 +232,6 @@ export default function CheckoutPage() {
                   value={formData.cardName}
                   error={errors.cardName}
                   placeholder="John Doe"
-                  accentColor="#3d6abf"
                 />
 
                 <FormInput
@@ -394,17 +240,15 @@ export default function CheckoutPage() {
                   value={formData.cardNumber}
                   error={errors.cardNumber}
                   placeholder="1234 5678 9012 3456"
-                  accentColor="#3d6abf"
                 />
 
-                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px' }}>
+                <div className="two">
                   <FormInput
                     label="Expiry (MM/YY)"
                     name="cardExpiry"
                     value={formData.cardExpiry}
                     error={errors.cardExpiry}
                     placeholder="12/25"
-                    accentColor="#3d6abf"
                   />
                   <FormInput
                     label="CVC"
@@ -413,152 +257,64 @@ export default function CheckoutPage() {
                     value={formData.cardCvc}
                     error={errors.cardCvc}
                     placeholder="123"
-                    accentColor="#3d6abf"
                   />
                 </div>
               </fieldset>
             </div>
 
             {/* Order Summary Sidebar */}
-            <aside className="order-summary-sidebar" style={{
-              background: 'rgba(19,36,58,0.5)',
-              border: '2px solid #d4a85a',
-              borderRadius: '6px',
-              padding: '28px',
-              height: 'fit-content',
-              boxShadow: '0 8px 24px rgba(212, 170, 90, 0.15)'
-            }}>
-              <h2 style={{
-                fontSize: '14px',
-                fontFamily: 'JetBrains Mono, monospace',
-                fontWeight: '600',
-                textTransform: 'uppercase',
-                letterSpacing: '0.1em',
-                color: '#d4a85a',
-                marginTop: 0,
-                marginBottom: '20px'
-              }}>
+            <aside className="order-summary-sidebar summary">
+              <h2 className="up">
                 Order Summary
               </h2>
 
               {/* Items */}
-              <div style={{
-                display: 'flex',
-                flexDirection: 'column',
-                gap: '12px',
-                marginBottom: '20px',
-                paddingBottom: '20px',
-                borderBottom: '2px solid #4aa8a5'
-              }}>
+              <div className="sums">
                 {items.slice(0, 3).map((item) => (
-                  <div key={item.productId} style={{
-                    display: 'flex',
-                    justifyContent: 'space-between',
-                    fontSize: '13px'
-                  }}>
-                    <span style={{ color: '#d1ccc6' }}>
-                      {item.name} <span style={{ color: '#a8a39d' }}>×{item.quantity}</span>
+                  <div key={item.productId} className="row">
+                    <span>
+                      {item.name} <span>×{item.quantity}</span>
                     </span>
-                    <span style={{ color: '#d4a85a', fontWeight: '600' }}>
+                    <span>
                       ${(item.price * item.quantity).toFixed(2)}
                     </span>
                   </div>
                 ))}
                 {items.length > 3 && (
-                  <div style={{
-                    fontSize: '12px',
-                    color: '#7455bf',
-                    fontStyle: 'italic',
-                    paddingTop: '8px'
-                  }}>
+                  <div className="more-items">
                     +{items.length - 3} more item{items.length - 3 !== 1 ? 's' : ''}
                   </div>
                 )}
               </div>
 
               {/* Totals */}
-              <div style={{
-                display: 'flex',
-                flexDirection: 'column',
-                gap: '10px',
-                marginBottom: '20px',
-                paddingBottom: '20px',
-                borderBottom: '2px solid #3d6abf'
-              }}>
-                <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '13px' }}>
-                  <span style={{ color: '#d1ccc6' }}>Subtotal</span>
-                  <span style={{ color: '#f5f0eb' }}>${subtotal.toFixed(2)}</span>
+              <div className="sums">
+                <div className="row">
+                  <span>Subtotal</span>
+                  <span>${subtotal.toFixed(2)}</span>
                 </div>
-                <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '13px' }}>
-                  <span style={{ color: '#d1ccc6' }}>Tax</span>
-                  <span style={{ color: '#f5f0eb' }}>${tax.toFixed(2)}</span>
+                <div className="row">
+                  <span>Tax</span>
+                  <span>${tax.toFixed(2)}</span>
                 </div>
-                <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '13px' }}>
-                  <span style={{ color: '#d1ccc6' }}>Shipping</span>
-                  <span style={{ color: '#f5f0eb' }}>${shipping.toFixed(2)}</span>
+                <div className="row">
+                  <span>Shipping</span>
+                  <span>${shipping.toFixed(2)}</span>
                 </div>
               </div>
 
               {/* Total */}
-              <div style={{
-                display: 'flex',
-                justifyContent: 'space-between',
-                alignItems: 'baseline',
-                marginBottom: '24px'
-              }}>
-                <span style={{
-                  fontSize: '12px',
-                  fontFamily: 'JetBrains Mono, monospace',
-                  fontWeight: '600',
-                  textTransform: 'uppercase',
-                  letterSpacing: '0.1em',
-                  color: '#a8a39d'
-                }}>
+              <div className="total">
+                <span className="up">
                   Total
                 </span>
-                <span style={{
-                  fontSize: '24px',
-                  fontFamily: 'Playfair Display, serif',
-                  fontWeight: '500',
-                  color: '#d4a85a'
-                }}>
+                <span>
                   ${total.toFixed(2)}
                 </span>
               </div>
 
               {/* Submit Button */}
-              <button
-                type="submit"
-                disabled={isSubmitting}
-                style={{
-                  width: '100%',
-                  padding: '14px 20px',
-                  background: '#d4552a',
-                  color: '#f5f0eb',
-                  fontSize: '14px',
-                  fontWeight: '600',
-                  letterSpacing: '0.5px',
-                  border: 'none',
-                  borderRadius: '4px',
-                  cursor: isSubmitting ? 'not-allowed' : 'pointer',
-                  transition: 'all 150ms',
-                  opacity: isSubmitting ? 0.7 : 1,
-                  fontFamily: 'Inter, sans-serif',
-                  boxShadow: '0 4px 12px rgba(212, 85, 42, 0.3)'
-                }}
-                onMouseEnter={(e) => {
-                  if (!isSubmitting) {
-                    e.currentTarget.style.background = '#e8785a'
-                    e.currentTarget.style.boxShadow = '0 8px 20px rgba(212, 85, 42, 0.5)'
-                  }
-                }}
-                onMouseLeave={(e) => {
-                  if (!isSubmitting) {
-                    e.currentTarget.style.background = '#d4552a'
-                    e.currentTarget.style.boxShadow = '0 4px 12px rgba(212, 85, 42, 0.3)'
-                  }
-                }}
-              >
+              <button type="submit" disabled={isSubmitting} className="btn-main">
                 {isSubmitting ? 'Processing...' : 'Place Order'}
               </button>
             </aside>
