@@ -37,7 +37,7 @@ export default function Home() {
             <div>
               <p>
                 <span className="em">automation-exercise</span> replaces legacy testing sandboxes with a complete, production-grade e-commerce platform.
-                Twelve products across five categories. Real shopping cart. Real form validation. Real checkout flow. Perfect for both traditional automation and agentic testing frameworks.
+                Twelve products across four categories. Real shopping cart. Real form validation. Real checkout flow. Perfect for both traditional automation and agentic testing frameworks.
               </p>
               <p>
                 Every interaction is authentic. Every validation is thorough. Every edge case is present. Designed to support multi-agent orchestration and autonomous test execution.
@@ -61,7 +61,7 @@ export default function Home() {
           <div className="trio">
             {[
               { num: '12', label: 'Products', desc: 'Diverse catalog across Electronics, Apparel, Home, and Books with real pricing and stock limits.' },
-              { num: '5', label: 'Categories', desc: 'Clean taxonomy with filtering, searching, and sorting capabilities built in.' },
+              { num: '4', label: 'Categories', desc: 'Clean taxonomy with filtering, searching, and sorting capabilities built in.' },
               { num: '∞', label: 'Test Cases', desc: 'Complete checkout flow with validation, cart calculations, and edge case handling.' }
             ].map((item, i) => (
               <div key={i} className="feature">

@@ -19,7 +19,7 @@ A production-grade e-commerce testing sandbox built with **Next.js 16**, **TypeS
 - **Order Confirmation** — Receipt, next steps, order summary
 
 ### E-Commerce Features
-- **12 Real Products** across 5 categories (Electronics, Apparel, Home, Books, Accessories)
+- **12 Real Products** across 4 categories (Electronics, Apparel, Home, Books)
 - **Working Cart** with React Context state management
 - **Stock Validation** — Prevents overselling, shows availability status
 - **Form Validation** — Email, phone, address, payment fields

@@ -4,6 +4,7 @@ import { useState } from 'react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { useCart } from '@/app/context/CartContext'
+import products from '@/data/products.json'
 
 export default function CheckoutPage() {
   const router = useRouter()
@@ -86,6 +87,16 @@ export default function CheckoutPage() {
 
     setIsSubmitting(true)
     await new Promise((resolve) => setTimeout(resolve, 1000))
+    sessionStorage.setItem('lastOrder', JSON.stringify({
+      items: items.map((item) => ({
+        id: item.productId,
+        name: item.name,
+        category: products.find((p) => p.id === item.productId)?.category ?? '',
+        price: item.price,
+        quantity: item.quantity,
+      })),
+      total: subtotal,
+    }))
     clearCart()
     router.push('/confirmation')
   }
