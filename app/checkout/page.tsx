@@ -8,7 +8,7 @@ import products from '@/data/products.json'
 
 export default function CheckoutPage() {
   const router = useRouter()
-  const { items, clearCart } = useCart()
+  const { items, loaded, clearCart } = useCart()
 
   const subtotal = items.reduce((sum, item) => sum + (item.price * item.quantity), 0)
   const tax = subtotal * 0.1
@@ -31,6 +31,8 @@ export default function CheckoutPage() {
   })
   const [errors, setErrors] = useState<Record<string, string>>({})
   const [isSubmitting, setIsSubmitting] = useState(false)
+
+  if (!loaded) return <main className="shop" aria-busy="true" style={{ minHeight: '70vh' }} />
 
   if (items.length === 0) {
     return (

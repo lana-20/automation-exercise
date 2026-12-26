@@ -5,7 +5,7 @@ import { useCart } from '@/app/context/CartContext'
 import products from '@/data/products.json'
 
 export default function CartPage() {
-  const { items, removeItem, updateQuantity, clearCart, itemCount } = useCart()
+  const { items, loaded, removeItem, updateQuantity, clearCart, itemCount } = useCart()
 
   const getProductStock = (productId: string) => {
     const product = products.find(p => p.id === productId)
@@ -19,6 +19,8 @@ export default function CartPage() {
   const tax = subtotal * 0.1
   const shipping = subtotal > 100 ? 0 : 9.99
   const total = subtotal + tax + shipping
+
+  if (!loaded) return <main className="shop" aria-busy="true" style={{ minHeight: '70vh' }} />
 
   if (items.length === 0) {
     return (

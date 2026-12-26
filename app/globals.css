@@ -182,6 +182,7 @@ option { background: var(--board); color: var(--ink); }
 .stepper button { width: 46px; height: 46px; border-radius: 50%; background: var(--board); box-shadow: inset 0 0 0 2px var(--edge); font-size: 22px; font-weight: 700; line-height: 1; }
 .stepper button:hover:not(:disabled) { background: var(--ink); color: var(--bg); }
 .stepper button:disabled { opacity: 0.45; }
+.buy.waiting { pointer-events: none; }
 .stepper button + span { min-width: 46px; text-align: center; font-weight: 800; font-size: 19px; font-variant-numeric: tabular-nums; }
 
 .cart-page, .pay { padding: 8px 0 100px; }

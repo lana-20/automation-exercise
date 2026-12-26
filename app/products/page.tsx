@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useMemo } from 'react'
+import { useState, useMemo, useRef, useEffect } from 'react'
 import Link from 'next/link'
 import products from '@/data/products.json'
 
@@ -8,6 +8,16 @@ export default function ProductsPage() {
   const [searchQuery, setSearchQuery] = useState('')
   const [selectedCategory, setSelectedCategory] = useState('All')
   const [sortBy, setSortBy] = useState('popular')
+  const searchBox = useRef<HTMLInputElement>(null)
+  const categoryBox = useRef<HTMLSelectElement>(null)
+  const sortBox = useRef<HTMLSelectElement>(null)
+
+  // Pick up anything entered before React was listening
+  useEffect(() => {
+    if (searchBox.current) setSearchQuery(searchBox.current.value)
+    if (categoryBox.current) setSelectedCategory(categoryBox.current.value)
+    if (sortBox.current) setSortBy(sortBox.current.value)
+  }, [])
 
   const categories = ['All', ...new Set(products.map((p) => p.category))]
 
@@ -68,6 +78,7 @@ export default function ProductsPage() {
                 Search
               </label>
               <input
+                ref={searchBox}
                 type="text"
                 placeholder="Search products..."
                 value={searchQuery}
@@ -80,6 +91,7 @@ export default function ProductsPage() {
                 Category
               </label>
               <select
+                ref={categoryBox}
                 value={selectedCategory}
                 onChange={(e) => setSelectedCategory(e.target.value)}>
                 {categories.map((cat) => (
@@ -96,6 +108,7 @@ export default function ProductsPage() {
                 Sort
               </label>
               <select
+                ref={sortBox}
                 value={sortBy}
                 onChange={(e) => setSortBy(e.target.value)}>
                 <option value="popular">Popular</option>

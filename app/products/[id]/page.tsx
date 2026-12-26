@@ -3,6 +3,7 @@
 import { useState, use } from 'react'
 import Link from 'next/link'
 import { useCart } from '@/app/context/CartContext'
+import { useReady } from '@/app/hooks/useReady'
 import products from '@/data/products.json'
 
 interface ProductPageProps {
@@ -14,6 +15,7 @@ export default function ProductPage({ params }: ProductPageProps) {
   const [quantity, setQuantity] = useState(1)
   const [addedToCart, setAddedToCart] = useState(false)
   const { addItem } = useCart()
+  const ready = useReady()
 
   const product = products.find((p) => p.id === resolvedParams.id)
 
@@ -144,7 +146,7 @@ export default function ProductPage({ params }: ProductPageProps) {
               </div>
 
               {/* Quantity & Add to Cart */}
-              <div className="buy">
+              <div className={ready ? 'buy' : 'buy waiting'}>
                 <fieldset className="stepper">
                   <button
                     onClick={() => setQuantity(Math.max(1, quantity - 1))}>

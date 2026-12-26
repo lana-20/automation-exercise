@@ -12,6 +12,7 @@ export interface CartItem {
 
 interface CartContextType {
   items: CartItem[]
+  loaded: boolean
   addItem: (item: CartItem) => void
   removeItem: (productId: string) => void
   updateQuantity: (productId: string, quantity: number) => void
@@ -104,6 +105,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
   return (
     <CartContext.Provider value={{
       items,
+      loaded: mounted,
       addItem,
       removeItem,
       updateQuantity,
