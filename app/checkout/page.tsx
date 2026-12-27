@@ -6,6 +6,44 @@ import { useRouter } from 'next/navigation'
 import { useCart } from '@/app/context/CartContext'
 import products from '@/data/products.json'
 
+// Outside the page component: inside, every key press rebuilds the box and drops the cursor
+const FormInput = ({
+  label,
+  name,
+  type = 'text',
+  placeholder = '',
+  value,
+  error,
+  required = true,
+  onChange,
+}: {
+  label: string
+  name: string
+  type?: string
+  placeholder?: string
+  value: string
+  error?: string
+  required?: boolean
+  onChange: React.ChangeEventHandler<HTMLInputElement>
+}) => (
+  <div className="field">
+    <label className="up">
+      {label} {required && '*'}
+    </label>
+    <input
+      type={type}
+      name={name}
+      value={value}
+      onChange={onChange}
+      placeholder={placeholder} className={`${error ? 'bad' : ''}`} />
+    {error && (
+      <p className="err">
+        ✗ {error}
+      </p>
+    )}
+  </div>
+)
+
 export default function CheckoutPage() {
   const router = useRouter()
   const { items, loaded, clearCart } = useCart()
@@ -103,41 +141,6 @@ export default function CheckoutPage() {
     router.push('/confirmation')
   }
 
-  const FormInput = ({
-    label,
-    name,
-    type = 'text',
-    placeholder = '',
-    value,
-    error,
-    required = true,
-  }: {
-    label: string
-    name: string
-    type?: string
-    placeholder?: string
-    value: string
-    error?: string
-    required?: boolean
-  }) => (
-    <div className="field">
-      <label className="up">
-        {label} {required && '*'}
-      </label>
-      <input
-        type={type}
-        name={name}
-        value={value}
-        onChange={handleChange}
-        placeholder={placeholder} className={`${error ? 'bad' : ''}`} />
-      {error && (
-        <p className="err">
-          ✗ {error}
-        </p>
-      )}
-    </div>
-  )
-
   return (
     <main className="shop">
       {/* Header */}
@@ -167,6 +170,7 @@ export default function CheckoutPage() {
 
                 <div className="two">
                   <FormInput
+                    onChange={handleChange}
                     label="First Name"
                     name="firstName"
                     value={formData.firstName}
@@ -174,6 +178,7 @@ export default function CheckoutPage() {
                     placeholder="John"
                   />
                   <FormInput
+                    onChange={handleChange}
                     label="Last Name"
                     name="lastName"
                     value={formData.lastName}
@@ -183,6 +188,7 @@ export default function CheckoutPage() {
                 </div>
 
                 <FormInput
+                  onChange={handleChange}
                   label="Email"
                   name="email"
                   type="email"
@@ -192,6 +198,7 @@ export default function CheckoutPage() {
                 />
 
                 <FormInput
+                  onChange={handleChange}
                   label="Phone"
                   name="phone"
                   type="tel"
@@ -201,6 +208,7 @@ export default function CheckoutPage() {
                 />
 
                 <FormInput
+                  onChange={handleChange}
                   label="Address"
                   name="address"
                   value={formData.address}
@@ -210,6 +218,7 @@ export default function CheckoutPage() {
 
                 <div className="three">
                   <FormInput
+                    onChange={handleChange}
                     label="City"
                     name="city"
                     value={formData.city}
@@ -217,6 +226,7 @@ export default function CheckoutPage() {
                     placeholder="Seattle"
                   />
                   <FormInput
+                    onChange={handleChange}
                     label="State"
                     name="state"
                     value={formData.state}
@@ -224,6 +234,7 @@ export default function CheckoutPage() {
                     placeholder="WA"
                   />
                   <FormInput
+                    onChange={handleChange}
                     label="ZIP"
                     name="zipCode"
                     value={formData.zipCode}
@@ -240,6 +251,7 @@ export default function CheckoutPage() {
                 </legend>
 
                 <FormInput
+                  onChange={handleChange}
                   label="Cardholder Name"
                   name="cardName"
                   value={formData.cardName}
@@ -248,6 +260,7 @@ export default function CheckoutPage() {
                 />
 
                 <FormInput
+                  onChange={handleChange}
                   label="Card Number"
                   name="cardNumber"
                   value={formData.cardNumber}
@@ -257,6 +270,7 @@ export default function CheckoutPage() {
 
                 <div className="two">
                   <FormInput
+                    onChange={handleChange}
                     label="Expiry (MM/YY)"
                     name="cardExpiry"
                     value={formData.cardExpiry}
@@ -264,6 +278,7 @@ export default function CheckoutPage() {
                     placeholder="12/25"
                   />
                   <FormInput
+                    onChange={handleChange}
                     label="CVC"
                     name="cardCvc"
                     type="text"
