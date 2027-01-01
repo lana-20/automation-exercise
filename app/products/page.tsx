@@ -133,7 +133,7 @@ export default function ProductsPage() {
                 {filtered.map((product) => {
                   return (
                     <Link key={product.id} href={`/products/${product.id}`} className="good">
-                      <article className="card">
+                      <div className="card">
                         <div className="pic">
                           {categoryEmoji[product.category as keyof typeof categoryEmoji] || '📦'}
                         </div>
@@ -155,7 +155,7 @@ export default function ProductsPage() {
                             {product.stock > 0 ? `${product.stock} in stock` : 'Out of stock'}
                           </div>
                         </div>
-                      </article>
+                      </div>
                     </Link>
                   )
                 })}
